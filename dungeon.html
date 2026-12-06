@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1630">
+  <meta name="description" content="Play Vault of Sparks, a bright three-floor dungeon crawler. Fight creatures, defeat the Lantern Warden, and set your fastest time on three boss difficulties.">
+  <title>Vault of Sparks — Brightside Arcade</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="game-page">
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></symbol>
+    <symbol id="icon-sword" viewBox="0 0 24 24"><path d="m14.5 4.5 5-1-1 5-9.4 9.4-4-4L14.5 4.5Z"/><path d="m4.5 15.5 4 4M3.8 19.2l1 1M8.8 20.2l1 1"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="icon-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 13v6M8.5 21h7"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.8-8-10.3A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 8 2.7C20 15.2 12 20 12 20Z"/></symbol>
+    <symbol id="icon-volume" viewBox="0 0 24 24"><path d="M4 9.5h4L13 5v14l-5-4.5H4v-5Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 6a9 9 0 0 1 0 12"/></symbol>
+    <symbol id="icon-muted" viewBox="0 0 24 24"><path d="M4 9.5h4L13 5v14l-5-4.5H4v-5Z"/><path d="m17 9 5 6M22 9l-5 6"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+    <symbol id="icon-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.2 8.2A7.5 7.5 0 0 1 19.8 12M4.2 12a7.5 7.5 0 0 0 13.6 3.8"/></symbol>
+    <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="m13 2-8 12h6l-1 8 8-12h-6l1-8Z"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.5 7-10V6l-7-3Z"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  </svg>
+
+  <div class="game-shell">
+    <header class="game-topbar">
+      <a class="game-topbar__back" href="index.html" id="topbarBack">
+        <svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"/></svg>
+        <span>Arcade</span>
+      </a>
+      <div class="game-topbar__titles">
+        <span class="game-topbar__title">Vault of Sparks</span>
+        <span class="game-topbar__label">Dungeon crawler</span>
+      </div>
+      <div class="game-topbar__actions">
+        <div class="record-chip" title="Your best time for the selected difficulty">
+          <svg class="icon" aria-hidden="true"><use href="#icon-trophy"/></svg>
+          <span class="record-chip__label">Best</span>
+          <strong id="topbarBest">—</strong>
+        </div>
+        <button class="icon-button" type="button" data-sound-toggle aria-pressed="true" aria-label="Mute sound">
+          <svg class="icon icon-volume" aria-hidden="true"><use href="#icon-volume"/></svg>
+          <svg class="icon icon-muted" aria-hidden="true"><use href="#icon-muted"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="game-stage dungeon-stage" id="dungeonStage">
+      <canvas id="dungeonCanvas" class="game-canvas--dungeon" aria-label="Dungeon play area"></canvas>
+
+      <div class="dungeon-hud" id="dungeonHud" hidden>
+        <div class="dungeon-hud__top">
+          <div class="hud-cluster">
+            <span class="hud-chip" aria-label="Health">
+              <span class="hearts" id="dungeonHearts"></span>
+            </span>
+            <span class="hud-chip hud-chip--floor">
+              Floor <strong id="dungeonFloor">1 / 3</strong>
+            </span>
+          </div>
+          <div class="hud-cluster">
+            <span class="hud-chip hud-chip--timer">
+              <svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg>
+              <span id="dungeonTimer">0:00.0</span>
+            </span>
+            <button class="icon-button hud-pause" id="dungeonPauseButton" type="button" aria-label="Pause game">
+              <svg class="icon" aria-hidden="true"><use href="#icon-pause"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="boss-hud" id="bossHud" hidden>
+          <div class="boss-hud__line">
+            <span>The Lantern Warden</span>
+            <span id="bossHpText">100%</span>
+          </div>
+          <div class="boss-bar" role="progressbar" aria-label="Boss health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="bossBar">
+            <div class="boss-bar__fill" id="bossBarFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="floor-banner" id="dungeonBanner" role="status" aria-live="polite">
+        <strong id="bannerTitle">Floor 1</strong>
+        <span id="bannerSub">Clear the room</span>
+      </div>
+
+      <div class="dungeon-desktop-hint" id="desktopHint" hidden>
+        <span class="key">WASD</span> move
+        <span class="key">Space</span> strike
+        <span class="key">P</span> pause
+      </div>
+
+      <div class="touch-controls" id="touchControls" hidden>
+        <div class="joystick" id="joystick" role="group" aria-label="Movement joystick">
+          <div class="joystick__knob" id="joystickKnob"></div>
+        </div>
+        <button class="attack-button" id="attackButton" type="button" aria-label="Strike with sword">
+          <svg class="icon" aria-hidden="true"><use href="#icon-sword"/></svg>
+          <span>Strike</span>
+        </button>
+      </div>
+
+      <section class="game-screen" id="startScreen" aria-labelledby="dungeonTitle">
+        <div class="screen-card dungeon-start">
+          <p class="screen-kicker"><svg class="icon" aria-hidden="true"><use href="#icon-sword"/></svg> Three floors · one boss</p>
+          <h1 id="dungeonTitle">Vault of Sparks</h1>
+          <p>Cut through the creatures on each floor, then face the Lantern Warden. Choose a boss difficulty before you enter. The clock starts when the run begins.</p>
+
+          <div class="difficulty-options" role="group" aria-label="Boss difficulty">
+            <button class="difficulty-card" type="button" data-difficulty="easy" aria-pressed="false">
+              <span class="difficulty-card__top"><span class="difficulty-dot"></span> Easy</span>
+              <small>More hearts. Slower boss.</small>
+              <span class="difficulty-card__time">Best <strong data-best-difficulty="easy">—</strong></span>
+            </button>
+            <button class="difficulty-card" type="button" data-difficulty="normal" aria-pressed="false">
+              <span class="difficulty-card__top"><span class="difficulty-dot"></span> Normal</span>
+              <small>Balanced fight. Five hearts.</small>
+              <span class="difficulty-card__time">Best <strong data-best-difficulty="normal">—</strong></span>
+            </button>
+            <button class="difficulty-card" type="button" data-difficulty="hard" aria-pressed="false">
+              <span class="difficulty-card__top"><span class="difficulty-dot"></span> Hard</span>
+              <small>Four hearts. Fast boss.</small>
+              <span class="difficulty-card__time">Best <strong data-best-difficulty="hard">—</strong></span>
+            </button>
+          </div>
+
+          <div class="control-hints">
+            <span class="control-hint hint-desktop"><span class="key">WASD</span> Move with keys or arrows</span>
+            <span class="control-hint hint-desktop"><span class="key">Space</span> Strike with your sword</span>
+            <span class="control-hint"><span class="key">Phone</span> Left stick and strike button</span>
+            <span class="control-hint hint-desktop"><span class="key">P</span> Pause the run</span>
+          </div>
+
+          <div class="screen-actions">
+            <button class="button button--coral button--large" id="startRunButton" type="button">
+              Start run
+              <svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg>
+            </button>
+            <a class="button button--ghost" href="index.html">Back to arcade</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="game-screen" id="endScreen" hidden aria-labelledby="endTitle">
+        <div class="screen-card">
+          <p class="screen-kicker" id="endKicker">Run complete</p>
+          <h2 id="endTitle">Vault cleared!</h2>
+          <p id="endDescription">You made it through the Lantern Warden.</p>
+          <div class="result-time">
+            <small id="endTimeLabel">Your clear time</small>
+            <strong id="endTime">0:00.0</strong>
+            <span class="new-record" id="newRecordBadge" hidden>
+              <svg class="icon" aria-hidden="true" style="width:13px;height:13px"><use href="#icon-trophy"/></svg>
+              New record
+            </span>
+          </div>
+          <div class="result-stats">
+            <div class="result-stat"><small>Difficulty</small><strong id="endDifficulty">Normal</strong></div>
+            <div class="result-stat"><small>Floors cleared</small><strong id="endFloors">3 / 3</strong></div>
+            <div class="result-stat"><small>Boss health left</small><strong id="endBoss">0%</strong></div>
+          </div>
+          <div class="screen-actions">
+            <button class="button button--coral" id="retryButton" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#icon-refresh"/></svg>
+              Run again
+            </button>
+            <button class="button button--ghost" id="changeDifficultyButton" type="button">Change difficulty</button>
+            <a class="button button--ghost" href="index.html">Back to arcade</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="game-screen" id="pauseScreen" hidden aria-labelledby="pauseTitle">
+        <div class="screen-card screen-card--compact">
+          <p class="screen-kicker"><svg class="icon" aria-hidden="true"><use href="#icon-pause"/></svg> Paused</p>
+          <h2 id="pauseTitle">Take a breath.</h2>
+          <p>Your run is safe. Resume when you are ready, or start a fresh dive.</p>
+          <div class="pause-list">
+            <button class="button button--coral" id="resumeButton" type="button">Resume run</button>
+            <button class="button button--ink" id="restartButton" type="button">Restart this difficulty</button>
+            <a class="button button--ghost" href="index.html">Leave to arcade</a>
+          </div>
+          <div class="controls-panel">
+            <h3>Controls</h3>
+            <div class="control-hints">
+              <span class="control-hint hint-desktop"><span class="key">WASD</span> Move</span>
+              <span class="control-hint hint-desktop"><span class="key">Space</span> Strike</span>
+              <span class="control-hint hint-desktop"><span class="key">P</span> Pause</span>
+              <span class="control-hint"><span class="key">Phone</span> Stick + button</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <noscript>
+    <p style="padding:20px;text-align:center;color:#fff8eb;background:#1b2640">This game needs JavaScript to run.</p>
+  </noscript>
+
+  <script src="js/common.js" defer></script>
+  <script src="js/dungeon.js" defer></script>
+</body>
+</html>

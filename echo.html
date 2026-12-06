@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8eb">
+  <meta name="description" content="Play Echo Grid, a quick memory game. Watch the pattern, repeat it across eight rounds, and set your fastest completion time.">
+  <title>Echo Grid — Brightside Arcade</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="game-page">
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="icon-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 13v6M8.5 21h7"/></symbol>
+    <symbol id="icon-volume" viewBox="0 0 24 24"><path d="M4 9.5h4L13 5v14l-5-4.5H4v-5Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 6a9 9 0 0 1 0 12"/></symbol>
+    <symbol id="icon-muted" viewBox="0 0 24 24"><path d="M4 9.5h4L13 5v14l-5-4.5H4v-5Z"/><path d="m17 9 5 6M22 9l-5 6"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.2 8.2A7.5 7.5 0 0 1 19.8 12M4.2 12a7.5 7.5 0 0 0 13.6 3.8"/></symbol>
+    <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="m13 2-8 12h6l-1 8 8-12h-6l1-8Z"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  </svg>
+
+  <div class="game-shell">
+    <header class="game-topbar">
+      <a class="game-topbar__back" href="index.html" id="topbarBack">
+        <svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"/></svg>
+        <span>Arcade</span>
+      </a>
+      <div class="game-topbar__titles">
+        <span class="game-topbar__title">Echo Grid</span>
+        <span class="game-topbar__label">Memory sprint</span>
+      </div>
+      <div class="game-topbar__actions">
+        <div class="record-chip" title="Your fastest Echo Grid clear">
+          <svg class="icon" aria-hidden="true"><use href="#icon-trophy"/></svg>
+          <span class="record-chip__label">Best</span>
+          <strong id="topbarBest">—</strong>
+        </div>
+        <button class="icon-button" type="button" data-sound-toggle aria-pressed="true" aria-label="Mute sound">
+          <svg class="icon icon-volume" aria-hidden="true"><use href="#icon-volume"/></svg>
+          <svg class="icon icon-muted" aria-hidden="true"><use href="#icon-muted"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="game-stage echo-stage" id="echoStage">
+      <div class="echo-layout">
+        <div class="echo-hud">
+          <div class="hud-cluster">
+            <span class="echo-chip echo-chip--round"><svg class="icon" aria-hidden="true"><use href="#icon-grid"/></svg> Round <strong id="echoRound">1</strong> / 8</span>
+            <span class="echo-chip"><svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg> <strong id="echoTime">0:00.0</strong></span>
+          </div>
+          <div class="echo-hud__right">
+            <button class="icon-button" id="echoPauseButton" type="button" aria-label="Pause game">
+              <svg class="icon" aria-hidden="true"><use href="#icon-pause"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="echo-board-wrap">
+          <div class="echo-status" id="echoStatus" role="status" aria-live="polite">Watch the pattern.</div>
+          <div class="echo-board" id="echoBoard" role="group" aria-label="Echo Grid memory tiles"></div>
+        </div>
+
+        <div class="echo-footer">
+          <div class="round-dots" id="echoDots" aria-hidden="true"></div>
+          <span class="echo-round-label">Best time counts mistakes</span>
+        </div>
+      </div>
+
+      <section class="game-screen game-screen--light" id="echoStartScreen" aria-labelledby="echoTitle">
+        <div class="screen-card echo-start-card">
+          <p class="screen-kicker"><svg class="icon" aria-hidden="true"><use href="#icon-grid"/></svg> Eight rounds · fastest time</p>
+          <h1 id="echoTitle">Echo Grid</h1>
+          <p>Watch the tiles light up, then repeat the pattern in order. Each round adds one more tile. Finish all eight rounds as quickly as you can.</p>
+          <div class="result-stats">
+            <div class="result-stat"><small>Your best</small><strong id="echoStartBest">—</strong></div>
+            <div class="result-stat"><small>Rounds</small><strong>8</strong></div>
+            <div class="result-stat"><small>Mistake</small><strong>+3s</strong></div>
+          </div>
+          <div class="echo-note">
+            <svg class="icon" aria-hidden="true"><use href="#icon-bolt"/></svg>
+            A wrong tile adds three seconds to your clock, then replays the same pattern.
+          </div>
+          <div class="control-hints">
+            <span class="control-hint"><span class="key">Tap</span> Choose a tile</span>
+            <span class="control-hint hint-desktop"><span class="key">Tab</span> Navigate with keys</span>
+          </div>
+          <div class="screen-actions">
+            <button class="button button--coral button--large" id="echoStartButton" type="button">
+              Start run
+              <svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg>
+            </button>
+            <a class="button button--ghost" href="index.html">Back to arcade</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="game-screen game-screen--light" id="echoEndScreen" hidden aria-labelledby="echoEndTitle">
+        <div class="screen-card">
+          <p class="screen-kicker" id="echoEndKicker">All eight rounds</p>
+          <h2 id="echoEndTitle">Pattern complete.</h2>
+          <p>You cleared the whole grid. A clean run is quicker, so the fastest time also rewards your memory.</p>
+          <div class="result-time">
+            <small>Your clear time</small>
+            <strong id="echoFinalTime">0:00.0</strong>
+            <span class="new-record" id="echoNewRecord" hidden>
+              <svg class="icon" aria-hidden="true" style="width:13px;height:13px"><use href="#icon-trophy"/></svg>
+              New record
+            </span>
+          </div>
+          <div class="result-stats">
+            <div class="result-stat"><small>Best time</small><strong id="echoEndBest">—</strong></div>
+            <div class="result-stat"><small>Rounds cleared</small><strong>8 / 8</strong></div>
+            <div class="result-stat"><small>Mistakes</small><strong id="echoEndMistakes">0</strong></div>
+          </div>
+          <div class="screen-actions">
+            <button class="button button--coral" id="echoRetry" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#icon-refresh"/></svg>
+              Play again
+            </button>
+            <a class="button button--ghost" href="index.html">Back to arcade</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="game-screen game-screen--light" id="echoPauseScreen" hidden aria-labelledby="echoPauseTitle">
+        <div class="screen-card screen-card--compact">
+          <p class="screen-kicker"><svg class="icon" aria-hidden="true"><use href="#icon-pause"/></svg> Paused</p>
+          <h2 id="echoPauseTitle">Pattern paused.</h2>
+          <p>Nothing is moving. Resume when you are ready to keep the clock running.</p>
+          <div class="pause-list">
+            <button class="button button--coral" id="echoResume" type="button">Resume run</button>
+            <button class="button button--ink" id="echoRestart" type="button">Start a new run</button>
+            <a class="button button--ghost" href="index.html">Leave to arcade</a>
+          </div>
+          <div class="controls-panel">
+            <h3>Controls</h3>
+            <div class="control-hints">
+              <span class="control-hint"><span class="key">Tap</span> Choose a tile</span>
+              <span class="control-hint hint-desktop"><span class="key">Tab</span> Navigate with keys</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <noscript>
+    <p style="padding:20px;text-align:center;color:#1b2640;background:#fff8eb">This game needs JavaScript to run.</p>
+  </noscript>
+
+  <script src="js/common.js" defer></script>
+  <script src="js/echo.js" defer></script>
+</body>
+</html>

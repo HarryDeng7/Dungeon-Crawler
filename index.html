@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8eb">
+  <meta name="description" content="Brightside Arcade is a free browser arcade with a dungeon crawler, an endless catching game, and a quick memory challenge. Records save on your device.">
+  <title>Brightside Arcade — Quick games for free moments</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home-page">
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></symbol>
+    <symbol id="icon-sword" viewBox="0 0 24 24"><path d="m14.5 4.5 5-1-1 5-9.4 9.4-4-4L14.5 4.5Z"/><path d="m4.5 15.5 4 4M3.8 19.2l1 1M8.8 20.2l1 1"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="icon-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 13v6M8.5 21h7"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.8-8-10.3A4.7 4.7 0 0 1 12 7a4.7 4.7 0 0 1 8 2.7C20 15.2 12 20 12 20Z"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="icon-volume" viewBox="0 0 24 24"><path d="M4 9.5h4L13 5v14l-5-4.5H4v-5Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.5 6a9 9 0 0 1 0 12"/></symbol>
+    <symbol id="icon-muted" viewBox="0 0 24 24"><path d="M4 9.5h4L13 5v14l-5-4.5H4v-5Z"/><path d="m17 9 5 6M22 9l-5 6"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.4 2.4 0 0 1 4.6 1c0 1.7-2.3 2-2.3 3.6M12 17.2v.1"/></symbol>
+    <symbol id="icon-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.2 8.2A7.5 7.5 0 0 1 19.8 12M4.2 12a7.5 7.5 0 0 0 13.6 3.8"/></symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10M9.5 20v-6h5v6"/></symbol>
+    <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="m13 2-8 12h6l-1 8 8-12h-6l1-8Z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Brightside Arcade home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M20 3.5c1.2 8.4 4.8 12.3 13.3 13.5-8.5 1.2-12.1 5.1-13.3 13.5C18.8 22.1 15.2 18.2 6.7 17 15.2 15.8 18.8 11.9 20 3.5Z" fill="currentColor"/><circle cx="31.5" cy="8" r="3" fill="currentColor" opacity=".55"/><circle cx="8.5" cy="32" r="2.5" fill="currentColor" opacity=".55"/></svg>
+        </span>
+        <span class="brand-text">Brightside <em>Arcade</em></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#games">Games</a>
+        <a href="#records">Records</a>
+        <a href="#how">How it works</a>
+      </nav>
+      <a class="button button--small button--ink nav-cta" href="#games">
+        Pick a game
+        <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Three games. No downloads.</p>
+        <h1>Pick a game.<br><span class="highlight">Start playing.</span></h1>
+        <p class="lede">A small arcade for empty minutes. Dive into a bright dungeon, catch falling stars, or test your memory. Your best runs save right here on this device.</p>
+        <div class="hero-actions">
+          <a class="button button--coral button--large" href="#games">
+            Choose a game
+            <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+          </a>
+          <a class="text-link" href="#records">
+            See your records
+            <svg class="icon" aria-hidden="true"><use href="#icon-trophy"/></svg>
+          </a>
+        </div>
+        <ul class="hero-facts">
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg> Phone and desktop</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg> No account needed</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg> Records save locally</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <span class="floating-shape floating-shape--sun" aria-hidden="true"></span>
+        <span class="floating-shape floating-shape--dot" aria-hidden="true"></span>
+        <a class="hero-preview" href="dungeon.html" aria-label="Play Vault of Sparks, the featured dungeon crawler">
+          <div class="hero-preview__badge"><span class="live-dot"></span> Featured game</div>
+          <svg class="hero-scene" viewBox="0 0 600 490" role="img" aria-label="A small knight faces a glowing lantern boss in a colorful dungeon">
+            <defs>
+              <linearGradient id="sceneBg" x1="80" y1="0" x2="520" y2="490" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#263D77"/>
+                <stop offset=".58" stop-color="#17264A"/>
+                <stop offset="1" stop-color="#101A36"/>
+              </linearGradient>
+              <linearGradient id="sceneFloor" x1="300" y1="250" x2="300" y2="490" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#284976"/>
+                <stop offset="1" stop-color="#162B4D"/>
+              </linearGradient>
+              <radialGradient id="torchGlow">
+                <stop stop-color="#FFD36A" stop-opacity=".72"/>
+                <stop offset="1" stop-color="#FFD36A" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="coreGlow">
+                <stop stop-color="#FFF4B8"/>
+                <stop offset=".4" stop-color="#FFC947" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#FF8E47" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="bossBody" x1="380" y1="180" x2="480" y2="350" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#5B8DEF"/>
+                <stop offset="1" stop-color="#3654A7"/>
+              </linearGradient>
+              <filter id="sceneBlur" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="8"/>
+              </filter>
+            </defs>
+
+            <rect width="600" height="490" rx="30" fill="url(#sceneBg)"/>
+            <g opacity=".3" fill="#FFF8EB">
+              <circle cx="56" cy="58" r="3"/><circle cx="117" cy="93" r="2"/><circle cx="246" cy="45" r="2.5"/>
+              <circle cx="320" cy="77" r="1.8"/><circle cx="520" cy="66" r="2.6"/><circle cx="555" cy="128" r="1.8"/>
+              <circle cx="80" cy="151" r="1.6"/><circle cx="468" cy="46" r="1.5"/>
+            </g>
+
+            <path d="M184 246V151c0-72 49-116 116-116s116 44 116 116v95" fill="#13213F" stroke="#4166A7" stroke-width="3"/>
+            <path d="M201 246V153c0-63 41-102 99-102s99 39 99 102v93" fill="#0B1530" opacity=".68"/>
+            <g fill="#FFF8EB" opacity=".18">
+              <rect x="281" y="195" width="10" height="10" rx="2"/><rect x="310" y="195" width="10" height="10" rx="2"/>
+              <rect x="281" y="224" width="10" height="10" rx="2"/><rect x="310" y="224" width="10" height="10" rx="2"/>
+            </g>
+            <path d="M0 246h600v244H0z" fill="url(#sceneFloor)"/>
+            <g stroke="#5D82BE" stroke-opacity=".2" stroke-width="1.5">
+              <path d="M0 292h600M0 344h600M0 402h600M0 460h600"/>
+              <path d="m56 246 72 244M176 246l38 244M300 246v244M424 246l-38 244M544 246l-72 244"/>
+            </g>
+
+            <g>
+              <circle cx="86" cy="196" r="62" fill="url(#torchGlow)"/>
+              <rect x="79" y="172" width="14" height="50" rx="7" fill="#FFB53D" stroke="#1B2640" stroke-width="3"/>
+              <path d="M86 151c12 14 17 21 4 35-4 5-13 2-13-6 0-7 6-10 6-16 0-4-1-7 3-13Z" fill="#FF6F61"/>
+              <path d="M86 172c5 6 7 10 1 15-2 2-6 1-6-3 0-3 3-5 5-12Z" fill="#FFF4B8"/>
+            </g>
+            <g>
+              <circle cx="516" cy="196" r="62" fill="url(#torchGlow)"/>
+              <rect x="509" y="172" width="14" height="50" rx="7" fill="#FFB53D" stroke="#1B2640" stroke-width="3"/>
+              <path d="M516 151c12 14 17 21 4 35-4 5-13 2-13-6 0-7 6-10 6-16 0-4-1-7 3-13Z" fill="#FF6F61"/>
+              <path d="M516 172c5 6 7 10 1 15-2 2-6 1-6-3 0-3 3-5 5-12Z" fill="#FFF4B8"/>
+            </g>
+
+            <ellipse cx="436" cy="362" rx="84" ry="22" fill="#070E22" opacity=".45"/>
+            <g class="scene-boss">
+              <circle cx="441" cy="277" r="91" fill="url(#coreGlow)" opacity=".5" filter="url(#sceneBlur)"/>
+              <path d="M383 232c-13-19-8-37 4-53M499 232c13-19 8-37-4-53" fill="none" stroke="#FFC947" stroke-width="9" stroke-linecap="round"/>
+              <path d="M365 287c-22 3-32 20-21 36 8 12 25 10 36-4M517 287c22 3 32 20 21 36-8 12-25 10-36-4" fill="none" stroke="#4166A7" stroke-width="15" stroke-linecap="round"/>
+              <path d="M441 198c40 0 67 32 67 73v30c0 29-26 51-67 51s-67-22-67-51v-30c0-41 27-73 67-73Z" fill="url(#bossBody)" stroke="#1B2640" stroke-width="4"/>
+              <path d="M392 215c17-12 31-8 49-8s33-4 49 8" fill="none" stroke="#FFC947" stroke-width="5" stroke-linecap="round"/>
+              <path d="M388 289h106v27c0 26-24 44-53 44s-53-18-53-44v-27Z" fill="#243E78" opacity=".72"/>
+              <circle cx="441" cy="293" r="39" fill="#17264A" stroke="#FFC947" stroke-width="4"/>
+              <circle cx="441" cy="293" r="26" fill="#FFB53D" opacity=".38"/>
+              <path d="M441 264c16 16 20 25 5 40-5 6-15 3-16-6-1-8 6-12 6-19 0-6-1-10 5-15Z" fill="#FFF4B8"/>
+              <circle cx="441" cy="300" r="10" fill="#FFF8EB" opacity=".9"/>
+              <circle cx="414" cy="247" r="6" fill="#FFF8EB"/><circle cx="468" cy="247" r="6" fill="#FFF8EB"/>
+              <circle cx="414" cy="247" r="2.5" fill="#1B2640"/><circle cx="468" cy="247" r="2.5" fill="#1B2640"/>
+              <path d="M428 260h-18M454 260h18" stroke="#8FB2FF" stroke-width="4" stroke-linecap="round"/>
+            </g>
+
+            <ellipse cx="214" cy="389" rx="42" ry="12" fill="#070E22" opacity=".48"/>
+            <g class="scene-hero">
+              <path d="M191 326c-19 8-26 36-17 45 11 11 27-12 31-28" fill="#FF6F61" stroke="#1B2640" stroke-width="3"/>
+              <path d="M208 336c-4 28-12 39-3 49l28-1c-11-10-6-31-2-48" fill="#FFF1D1" stroke="#1B2640" stroke-width="3"/>
+              <circle cx="218" cy="316" r="28" fill="#FFF8EB" stroke="#1B2640" stroke-width="4"/>
+              <path d="M191 316c4-23 21-34 42-25 12 5 16 15 15 28-12-7-24-10-34-8-8 2-15 5-23 5Z" fill="#FFC947" stroke="#1B2640" stroke-width="3"/>
+              <rect x="200" y="310" width="35" height="13" rx="6.5" fill="#22335D"/>
+              <circle cx="207" cy="316" r="2.5" fill="#35CDBB"/><circle cx="220" cy="316" r="2.5" fill="#FFF8EB"/>
+              <path d="M205 338c7 5 15 5 22 0" fill="none" stroke="#FF6F61" stroke-width="3" stroke-linecap="round"/>
+              <path d="M242 312 295 273" stroke="#FFF8EB" stroke-width="7" stroke-linecap="round"/>
+              <path d="M242 312 295 273" stroke="#8FB2FF" stroke-width="3" stroke-linecap="round"/>
+              <path d="m294 271 18-10-2 20-16-10Z" fill="#FFF8EB" stroke="#1B2640" stroke-width="2"/>
+              <rect x="254" y="326" width="22" height="8" rx="4" fill="#FFC947" stroke="#1B2640" stroke-width="2" transform="rotate(-24 254 326)"/>
+            </g>
+
+            <g class="scene-sparks" fill="#FFC947">
+              <circle cx="326" cy="242" r="4"/><circle cx="355" cy="358" r="3"/><circle cx="181" cy="243" r="3"/>
+              <path d="M350 218c1 5 3 7 8 8-5 1-7 3-8 8-1-5-3-7-8-8 5-1 7-3 8-8Z"/>
+            </g>
+
+            <g transform="translate(38 408)">
+              <rect width="132" height="48" rx="24" fill="#0B1530" opacity=".64" stroke="#597BB5" stroke-width="1.5"/>
+              <circle cx="31" cy="24" r="18" fill="#243E78" stroke="#FFF8EB" stroke-width="2"/>
+              <circle cx="31" cy="24" r="8" fill="#FFC947"/>
+              <circle cx="63" cy="24" r="5" fill="#35CDBB"/>
+              <path d="M118 16v16M110 24h16" stroke="#FFF8EB" stroke-width="3" stroke-linecap="round" opacity=".25"/>
+            </g>
+            <g transform="translate(476 408)">
+              <circle cx="30" cy="24" r="24" fill="#FF6F61" stroke="#1B2640" stroke-width="3"/>
+              <path d="m22 13 20 17-12 1-4 9-4-27Z" fill="#FFF8EB"/>
+            </g>
+            <g class="scene-boss-label" transform="translate(208 30)">
+              <rect width="184" height="34" rx="17" fill="#0B1530" opacity=".7" stroke="#597BB5" stroke-width="1.5"/>
+              <circle cx="20" cy="17" r="5" fill="#FF6F61"/>
+              <text x="34" y="21" fill="#FFF8EB" font-family="Trebuchet MS, sans-serif" font-size="12" font-weight="700">THE LANTERN WARDEN</text>
+              <rect x="134" y="13" width="35" height="8" rx="4" fill="#FF6F61"/>
+            </g>
+          </svg>
+          <div class="hero-preview__footer">
+            <div>
+              <span class="preview-kicker">Dungeon crawler</span>
+              <strong>Vault of Sparks</strong>
+            </div>
+            <span class="preview-play">
+              Play
+              <svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg>
+            </span>
+          </div>
+        </a>
+        <div class="float-card float-card--time">
+          <svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg>
+          <span><small>Boss levels</small><strong>3 difficulties</strong></span>
+        </div>
+        <div class="float-card float-card--record">
+          <svg class="icon" aria-hidden="true"><use href="#icon-trophy"/></svg>
+          <span><small>Your record</small><strong data-record="dungeon-last">No clear yet</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section games-section" id="games">
+      <div class="section-heading section-heading--split">
+        <div>
+          <p class="eyebrow">The games</p>
+          <h2>Choose your next minute.</h2>
+        </div>
+        <p class="section-note">Every game works with a mouse, keyboard, or touch. No installs, no waiting rooms.</p>
+      </div>
+
+      <div class="game-grid">
+        <article class="game-card game-card--featured">
+          <div class="game-card__copy">
+            <div class="game-tags">
+              <span class="tag tag--coral">Featured</span>
+              <span class="tag tag--outline">Dungeon crawler</span>
+            </div>
+            <h3>Vault of Sparks</h3>
+            <p>Explore three glowing floors, clear out the creatures, and face the Lantern Warden. Pick a boss difficulty and race the clock.</p>
+            <ul class="feature-list" aria-label="Game features">
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-move"/></svg> Move with keys or joystick</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-sword"/></svg> Sword combat</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg> Fastest-time record</li>
+            </ul>
+            <div class="game-card__bottom">
+              <div class="record-pill">
+                <svg class="icon" aria-hidden="true"><use href="#icon-trophy"/></svg>
+                <span><small>Your best clear</small><strong data-record="dungeon-summary">No clear yet</strong></span>
+              </div>
+              <a class="button button--coral" href="dungeon.html">
+                Play dungeon
+                <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+              </a>
+            </div>
+          </div>
+          <div class="game-card__art dungeon-tile-art" aria-hidden="true">
+            <span class="art-sun"></span>
+            <span class="art-dot art-dot--one"></span>
+            <span class="art-dot art-dot--two"></span>
+            <div class="dungeon-mini">
+              <span class="mini-floor mini-floor--one"></span>
+              <span class="mini-floor mini-floor--two"></span>
+              <span class="mini-floor mini-floor--three"></span>
+              <div class="mini-arch">
+                <div class="mini-boss">
+                  <span class="mini-boss__core"></span>
+                  <span class="mini-boss__eye mini-boss__eye--left"></span>
+                  <span class="mini-boss__eye mini-boss__eye--right"></span>
+                </div>
+                <div class="mini-hero">
+                  <span class="mini-hero__head"></span>
+                  <span class="mini-hero__body"></span>
+                  <span class="mini-hero__sword"></span>
+                </div>
+                <span class="mini-spark mini-spark--one"></span>
+                <span class="mini-spark mini-spark--two"></span>
+                <span class="mini-spark mini-spark--three"></span>
+              </div>
+              <div class="mini-hud">
+                <span class="mini-heart"><svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg></span>
+                <span class="mini-heart"><svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg></span>
+                <span class="mini-heart"><svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg></span>
+                <span class="mini-timer">0:42.8</span>
+              </div>
+              <span class="mini-label">Floor 3 / Boss</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="game-card game-card--orbit">
+          <div class="game-card__icon"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg></div>
+          <div class="game-tags"><span class="tag tag--outline">Endless</span></div>
+          <h3>Comet Catch</h3>
+          <p>Slide your sky cart along the clouds. Catch starberries, dodge meteors, and keep the streak alive.</p>
+          <div class="mini-orbit" aria-hidden="true">
+            <span class="orbit-star orbit-star--one"></span>
+            <span class="orbit-star orbit-star--two"></span>
+            <span class="orbit-star orbit-star--three"></span>
+            <span class="orbit-meteor"></span>
+            <span class="orbit-basket"></span>
+            <span class="orbit-cloud orbit-cloud--one"></span>
+            <span class="orbit-cloud orbit-cloud--two"></span>
+          </div>
+          <div class="game-card__bottom game-card__bottom--stack">
+            <div class="record-pill record-pill--compact">
+              <svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg>
+              <span><small>Best score</small><strong data-record="orbit-best">0</strong></span>
+            </div>
+            <a class="button button--ink button--full" href="orbit.html">
+              Play endless
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="game-card game-card--echo">
+          <div class="game-card__icon"><svg class="icon" aria-hidden="true"><use href="#icon-grid"/></svg></div>
+          <div class="game-tags"><span class="tag tag--outline">Finish the run</span></div>
+          <h3>Echo Grid</h3>
+          <p>Watch the tiles light up, then repeat the pattern. Clear eight rounds as quickly as you can.</p>
+          <div class="mini-echo" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span class="is-lit"></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="game-card__bottom game-card__bottom--stack">
+            <div class="record-pill record-pill--compact">
+              <svg class="icon" aria-hidden="true"><use href="#icon-clock"/></svg>
+              <span><small>Fastest clear</small><strong data-record="echo-best">No clear yet</strong></span>
+            </div>
+            <a class="button button--ink button--full" href="echo.html">
+              Play memory
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section records-section" id="records">
+      <div class="records-panel">
+        <div class="records-panel__intro">
+          <p class="eyebrow">Your records</p>
+          <h2>Beat your own best.</h2>
+          <p>Records save automatically in this browser. Come back to improve a time, chase a higher score, or try a harder boss.</p>
+          <a class="text-link" href="#games">
+            Play another round
+            <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg>
+          </a>
+        </div>
+        <div class="record-board" aria-live="polite">
+          <div class="record-board__head">
+            <span>Game</span><span>Record</span>
+          </div>
+          <div class="record-row record-row--featured">
+            <div class="record-game">
+              <span class="record-icon record-icon--coral"><svg class="icon" aria-hidden="true"><use href="#icon-sword"/></svg></span>
+              <span><strong>Vault of Sparks</strong><small>Fastest clear</small></span>
+            </div>
+            <div class="record-values">
+              <span class="record-value"><small>Easy</small><strong data-record="dungeon-easy">—</strong></span>
+              <span class="record-value"><small>Normal</small><strong data-record="dungeon-normal">—</strong></span>
+              <span class="record-value"><small>Hard</small><strong data-record="dungeon-hard">—</strong></span>
+            </div>
+          </div>
+          <div class="record-row">
+            <div class="record-game">
+              <span class="record-icon record-icon--sun"><svg class="icon" aria-hidden="true"><use href="#icon-star"/></svg></span>
+              <span><strong>Comet Catch</strong><small>Best score</small></span>
+            </div>
+            <div class="record-values">
+              <span class="record-value record-value--score" data-record="orbit-best">0</span>
+            </div>
+          </div>
+          <div class="record-row">
+            <div class="record-game">
+              <span class="record-icon record-icon--teal"><svg class="icon" aria-hidden="true"><use href="#icon-grid"/></svg></span>
+              <span><strong>Echo Grid</strong><small>Fastest clear</small></span>
+            </div>
+            <div class="record-values">
+              <span class="record-value record-value--score" data-record="echo-best">—</span>
+            </div>
+          </div>
+          <p class="record-note"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg> Stored locally. Nothing leaves your device.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how-section" id="how">
+      <div class="section-heading section-heading--center">
+        <p class="eyebrow">No setup</p>
+        <h2>Three steps. That's it.</h2>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-number">01</span>
+          <span class="step-icon step-icon--blue"><svg class="icon" aria-hidden="true"><use href="#icon-grid"/></svg></span>
+          <h3>Pick a game</h3>
+          <p>Choose the dungeon, the endless sky, or a quick memory round.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">02</span>
+          <span class="step-icon step-icon--coral"><svg class="icon" aria-hidden="true"><use href="#icon-play"/></svg></span>
+          <h3>Play right away</h3>
+          <p>No account, download, or long tutorial stands between you and the game.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-number">03</span>
+          <span class="step-icon step-icon--teal"><svg class="icon" aria-hidden="true"><use href="#icon-trophy"/></svg></span>
+          <h3>Come back and beat it</h3>
+          <p>Your times and scores are waiting on the record board next time.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand brand--small" href="index.html" aria-label="Brightside Arcade home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M20 3.5c1.2 8.4 4.8 12.3 13.3 13.5-8.5 1.2-12.1 5.1-13.3 13.5C18.8 22.1 15.2 18.2 6.7 17 15.2 15.8 18.8 11.9 20 3.5Z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-text">Brightside <em>Arcade</em></span>
+      </a>
+      <p>Small games for empty moments. Built to run in any modern browser.</p>
+      <div class="footer-links">
+        <a href="#games">Games</a>
+        <a href="#records">Records</a>
+        <a href="#how">How it works</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js" defer></script>
+  <script src="js/index.js" defer></script>
+</body>
+</html>
